@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-amazon-navy: #131921;
+  --color-amazon-light: #232F3E;
+  --color-amazon-sub: #37475A;
+  --color-amazon-amber: #FF9900;
+  --color-amazon-gold: #FEBD69;
+  --color-amazon-gold-hover: #F3A847;
+  --color-amazon-yellow: #FFD814;
+  --color-amazon-yellow-hover: #F7CA00;
+  --color-amazon-orange: #FFA41C;
+  --color-amazon-bg: #EAEDED;
+  --color-amazon-link: #007185;
+  --color-amazon-link-hover: #C7511F;
+  --color-amazon-deal: #CC0C39;
+  --color-amazon-prime: #00A8E1;
+  --color-amazon-ink: #0F1111;
+  --color-amazon-muted: #565959;
+  --font-sans: "Amazon Ember", Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-amazon-bg);
+    color: var(--color-amazon-ink);
+    margin: 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.nav-border {
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.nav-border:hover {
+  border-color: #ffffff;
+}
+
+.amazon-smile-mask {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
+}

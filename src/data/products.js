@@ -1,0 +1,673 @@
+export function formatPrice(amount) {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(Number(amount) || 0)
+}
+
+const IMG = {
+  headphones:
+    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+  smartwatch:
+    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+  laptop:
+    'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80',
+  keyboard:
+    'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+  camera:
+    'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80',
+  coffee:
+    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+  blender:
+    'https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=80',
+  lamp:
+    'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+  mug:
+    'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80',
+  sneakers:
+    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+  backpack:
+    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+  sunglasses:
+    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80',
+  jacket:
+    'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+  book1:
+    'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80',
+  book2:
+    'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80',
+  book3:
+    'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80',
+  bottle:
+    'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
+  yoga:
+    'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+  dumbbell:
+    'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80',
+  serum:
+    'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80',
+  perfume:
+    'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80',
+  skincare:
+    'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
+  heroTech:
+    'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=1600&q=80',
+  heroHome:
+    'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80',
+  heroFashion:
+    'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80',
+  heroBooks:
+    'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80',
+}
+
+export const CATEGORIES = [
+  { slug: 'electronics', label: 'Electronics', shortLabel: 'Electronics', image: IMG.headphones },
+  { slug: 'home-kitchen', label: 'Home & Kitchen', shortLabel: 'Home & Kitchen', image: IMG.coffee },
+  { slug: 'fashion', label: 'Fashion', shortLabel: 'Fashion', image: IMG.sneakers },
+  { slug: 'books', label: 'Books', shortLabel: 'Books', image: IMG.book1 },
+  { slug: 'sports-outdoors', label: 'Sports & Outdoors', shortLabel: 'Sports', image: IMG.yoga },
+  { slug: 'beauty-personal-care', label: 'Beauty & Personal Care', shortLabel: 'Beauty', image: IMG.serum },
+]
+
+export const HERO_BANNERS = [
+  {
+    id: 'tech-fest',
+    badge: 'Great Electronics Sale',
+    title: 'Up to 45% off Headphones, Laptops & Wearables',
+    subtitle: 'Upgrade your everyday setup with Prime fast delivery and no-cost EMI options across top brands.',
+    ctaLabel: 'Shop Electronics',
+    ctaLink: '/search?category=Electronics',
+    footnote: 'Limited period offers',
+    image: IMG.heroTech,
+    gradient: 'linear-gradient(120deg, #0F172A 0%, #1E3A5F 100%)',
+  },
+  {
+    id: 'home-refresh',
+    badge: 'Home & Kitchen Carnival',
+    title: 'Brew, Blend & Brighten Your Space',
+    subtitle: 'Smart appliances, minimalist desk lamps, and kitchen essentials built for modern Indian homes.',
+    ctaLabel: 'Explore Home & Kitchen',
+    ctaLink: `/search?category=${encodeURIComponent('Home & Kitchen')}`,
+    footnote: 'Extra deals for Prime members',
+    image: IMG.heroHome,
+    gradient: 'linear-gradient(120deg, #27374D 0%, #526D82 100%)',
+  },
+  {
+    id: 'style-edit',
+    badge: 'Season Wardrobe Edit',
+    title: 'Fresh Sneakers, Travel Packs & Jackets',
+    subtitle: 'Everyday style picks starting at ₹1,499 with hassle-free 30-day returns.',
+    ctaLabel: 'Shop Fashion',
+    ctaLink: '/search?category=Fashion',
+    footnote: 'New arrivals live now',
+    image: IMG.heroFashion,
+    gradient: 'linear-gradient(120deg, #1F2937 0%, #7C2D12 100%)',
+  },
+  {
+    id: 'book-club',
+    badge: 'Bestsellers & Guides',
+    title: 'Books Worth Reading This Weekend',
+    subtitle: 'Timeless habits, software craftsmanship, and design classics delivered right to your doorstep.',
+    ctaLabel: 'Browse Books',
+    ctaLink: '/search?category=Books',
+    footnote: 'Top rated 4.5+ stars',
+    image: IMG.heroBooks,
+    gradient: 'linear-gradient(120deg, #1C1917 0%, #44403C 100%)',
+  },
+]
+
+export const CATEGORY_CARDS = [
+  {
+    id: 'revamp-tech',
+    type: 'quad',
+    title: 'Up to 45% off | Gadgets & Audio',
+    ctaLabel: 'See all electronics',
+    ctaLink: '/search?category=Electronics',
+    items: [
+      { label: 'Headphones', image: IMG.headphones, link: '/product/1' },
+      { label: 'Smartwatches', image: IMG.smartwatch, link: '/product/2' },
+      { label: 'Laptops', image: IMG.laptop, link: '/product/3' },
+      { label: 'Keyboards', image: IMG.keyboard, link: '/product/4' },
+    ],
+  },
+  {
+    id: 'home-upgrades',
+    type: 'quad',
+    title: 'Appliances & Decor for Your Home',
+    ctaLabel: 'Shop Home & Kitchen',
+    ctaLink: `/search?category=${encodeURIComponent('Home & Kitchen')}`,
+    items: [
+      { label: 'Coffee Makers', image: IMG.coffee, link: '/product/5' },
+      { label: 'Blenders', image: IMG.blender, link: '/product/6' },
+      { label: 'Desk Lamps', image: IMG.lamp, link: '/product/7' },
+      { label: 'Ceramic Mugs', image: IMG.mug, link: '/product/8' },
+    ],
+  },
+  {
+    id: 'fashion-styles',
+    type: 'quad',
+    title: 'Styles for Men & Women | Top Picks',
+    ctaLabel: 'Explore fashion',
+    ctaLink: '/search?category=Fashion',
+    items: [
+      { label: 'Running Shoes', image: IMG.sneakers, link: '/product/9' },
+      { label: 'Backpacks', image: IMG.backpack, link: '/product/10' },
+      { label: 'Sunglasses', image: IMG.sunglasses, link: '/product/11' },
+      { label: 'Jackets', image: IMG.jacket, link: '/product/12' },
+    ],
+  },
+  {
+    id: 'auth-card',
+    type: 'auth',
+  },
+  {
+    id: 'fitness-single',
+    type: 'single',
+    title: 'Fitness Essentials Starting ₹699',
+    image: IMG.yoga,
+    ctaLabel: 'Shop Sports & Outdoors',
+    ctaLink: `/search?category=${encodeURIComponent('Sports & Outdoors')}`,
+  },
+  {
+    id: 'beauty-picks',
+    type: 'quad',
+    title: 'Daily Skincare & Grooming Favs',
+    ctaLabel: 'See beauty deals',
+    ctaLink: `/search?category=${encodeURIComponent('Beauty & Personal Care')}`,
+    items: [
+      { label: 'Vitamin C Serum', image: IMG.serum, link: '/product/17' },
+      { label: 'Fragrances', image: IMG.perfume, link: '/product/18' },
+      { label: 'Cleansers', image: IMG.skincare, link: `/search?category=${encodeURIComponent('Beauty & Personal Care')}` },
+      { label: 'Top Deals', image: IMG.camera, link: '/search?deal=true' },
+    ],
+  },
+  {
+    id: 'books-single',
+    type: 'single',
+    title: 'Bestselling Books & Reading Lists',
+    image: IMG.book2,
+    ctaLabel: 'Browse all books',
+    ctaLink: '/search?category=Books',
+  },
+  {
+    id: 'prime-deals',
+    type: 'single',
+    title: "Today's Lightning Deals",
+    image: IMG.headphones,
+    ctaLabel: "See today's deals",
+    ctaLink: '/search?deal=true',
+  },
+]
+
+export const PRODUCTS = [
+  {
+    id: 1,
+    title: 'Sony WH-1000XM5 Wireless Noise-Canceling Over-Ear Headphones',
+    brand: 'Sony',
+    category: 'Electronics',
+    price: 26990,
+    originalPrice: 34990,
+    rating: 4.8,
+    reviewCount: 4210,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 18,
+    image: IMG.headphones,
+    images: [IMG.headphones, IMG.keyboard, IMG.laptop],
+    description:
+      'Industry-leading dual-processor active noise cancellation, 30-hour battery life, multipoint Bluetooth connectivity, and crystal-clear hands-free calling.',
+    specs: [
+      { label: 'Battery Life', value: 'Up to 30 hours' },
+      { label: 'Connectivity', value: 'Bluetooth 5.2, 3.5mm Aux' },
+      { label: 'Weight', value: '250 g' },
+    ],
+    reviews: [
+      { id: 'r1', author: 'Rohan S.', rating: 5, date: '2026-11-12', title: 'Unreal noise cancellation', comment: 'Blocks office chatter and flight engine noise effortlessly.', verified: true },
+      { id: 'r2', author: 'Meera K.', rating: 4, date: '2026-10-28', title: 'Super comfortable', comment: 'Worn for 6-hour coding sessions with zero ear fatigue.', verified: true },
+    ],
+  },
+  {
+    id: 2,
+    title: 'Minimalist Series 9 GPS Smartwatch with AMOLED Display',
+    brand: 'ChronoTech',
+    category: 'Electronics',
+    price: 8999,
+    originalPrice: 14999,
+    rating: 4.5,
+    reviewCount: 2840,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 32,
+    image: IMG.smartwatch,
+    images: [IMG.smartwatch, IMG.headphones],
+    description:
+      'Track workouts, sleep stages, heart rate, and SpO2 on an ultra-bright 1.78-inch AMOLED panel with 7-day battery endurance and 5ATM water resistance.',
+    specs: [
+      { label: 'Display', value: '1.78" AMOLED' },
+      { label: 'Water Rating', value: '5ATM' },
+      { label: 'Battery', value: 'Up to 7 days' },
+    ],
+    reviews: [
+      { id: 'r3', author: 'Arjun P.', rating: 5, date: '2026-11-04', title: 'Great value for money', comment: 'Clean UI, sharp screen even in harsh afternoon sunlight.', verified: true },
+    ],
+  },
+  {
+    id: 3,
+    title: 'AeroBook Pro 14-inch Ultrabook (16GB RAM, 512GB NVMe SSD)',
+    brand: 'AeroBook',
+    category: 'Electronics',
+    price: 68990,
+    originalPrice: 82990,
+    rating: 4.7,
+    reviewCount: 1560,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 9,
+    image: IMG.laptop,
+    images: [IMG.laptop, IMG.keyboard],
+    description:
+      'Slim aluminum-chassis productivity laptop featuring a 2.8K anti-glare display, backlit keyboard, Thunderbolt 4 ports, and all-day battery life.',
+    specs: [
+      { label: 'Memory', value: '16GB LPDDR5' },
+      { label: 'Storage', value: '512GB PCIe Gen4 SSD' },
+      { label: 'Display', value: '14" 2.8K IPS' },
+    ],
+    reviews: [
+      { id: 'r4', author: 'Neha R.', rating: 5, date: '2026-11-19', title: 'Fast and featherlight', comment: 'Handles Vite builds, Docker, and 20 browser tabs smoothly.', verified: true },
+    ],
+  },
+  {
+    id: 4,
+    title: 'KeyCraft Compact 75% Wireless Mechanical Keyboard',
+    brand: 'KeyCraft',
+    category: 'Electronics',
+    price: 4499,
+    originalPrice: 6499,
+    rating: 4.6,
+    reviewCount: 980,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 25,
+    image: IMG.keyboard,
+    images: [IMG.keyboard, IMG.laptop],
+    description:
+      'Hot-swappable tactile switches, tri-mode connectivity (USB-C, Bluetooth, 2.4GHz), gasket-mounted acoustics, and PBT double-shot keycaps.',
+    specs: [
+      { label: 'Layout', value: '75% Compact (82 Keys)' },
+      { label: 'Switches', value: 'Hot-Swappable Tactile' },
+      { label: 'Connectivity', value: 'Tri-Mode Wireless / Wired' },
+    ],
+    reviews: [
+      { id: 'r5', author: 'Karthik V.', rating: 5, date: '2026-12-01', title: 'Typing feels amazing', comment: 'Solid build weight and clean sound right out of the box.', verified: true },
+    ],
+  },
+  {
+    id: 5,
+    title: 'BrewMaster Pour-Over Espresso & Drip Coffee Maker (1.2L)',
+    brand: 'BrewMaster',
+    category: 'Home & Kitchen',
+    price: 5299,
+    originalPrice: 7499,
+    rating: 4.4,
+    reviewCount: 1120,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 21,
+    image: IMG.coffee,
+    images: [IMG.coffee, IMG.mug],
+    description:
+      'Programmable morning brewer with stainless steel thermal carafe, bloom cycle extraction, and reusable mesh filter basket.',
+    specs: [
+      { label: 'Capacity', value: '1.2 Liters (8 Cups)' },
+      { label: 'Power', value: '950W' },
+      { label: 'Warranty', value: '2 Years' },
+    ],
+    reviews: [
+      { id: 'r6', author: 'Priya N.', rating: 4, date: '2026-10-14', title: 'Rich aroma every morning', comment: 'Easy to clean and heats water very quickly.', verified: true },
+    ],
+  },
+  {
+    id: 6,
+    title: 'TurboMix 1200W High-Speed Smoothie & Spice Blender',
+    brand: 'TurboMix',
+    category: 'Home & Kitchen',
+    price: 3899,
+    originalPrice: 5999,
+    rating: 4.3,
+    reviewCount: 2045,
+    isPrime: false,
+    isDeal: true,
+    inStock: true,
+    stockCount: 40,
+    image: IMG.blender,
+    images: [IMG.blender, IMG.coffee],
+    description:
+      'Crush ice, nuts, and whole spices in seconds with 6 hardened stainless steel blades, 3 preset pulse modes, and BPA-free jars.',
+    specs: [
+      { label: 'Motor', value: '1200W Copper' },
+      { label: 'Jars Included', value: '1.5L + 0.6L To-Go Cup' },
+      { label: 'Safety', value: 'Overheat Auto Cut-off' },
+    ],
+    reviews: [
+      { id: 'r7', author: 'Vikram D.', rating: 4, date: '2026-09-22', title: 'Powerful motor', comment: 'Smoothies come out silky with zero chunks.', verified: true },
+    ],
+  },
+  {
+    id: 7,
+    title: 'NordicGlow Architect LED Desk Lamp with Stepless Dimming',
+    brand: 'NordicGlow',
+    category: 'Home & Kitchen',
+    price: 1999,
+    originalPrice: 2999,
+    rating: 4.6,
+    reviewCount: 640,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 28,
+    image: IMG.lamp,
+    images: [IMG.lamp],
+    description:
+      'Eye-care flicker-free illumination with adjustable metal swing arm, 3 color temperature modes, and weighted matte base for study desks.',
+    specs: [
+      { label: 'Color Temp', value: '3000K / 4500K / 6500K' },
+      { label: 'Material', value: 'Brushed Aluminum' },
+      { label: 'Power', value: '12W LED' },
+    ],
+    reviews: [
+      { id: 'r8', author: 'Divya M.', rating: 5, date: '2026-11-29', title: 'Clean minimalist aesthetic', comment: 'Looks far more expensive than its price tag.', verified: true },
+    ],
+  },
+  {
+    id: 8,
+    title: 'Artisan Matte Stoneware Ceramic Coffee Mug Set (Set of 2)',
+    brand: 'EarthWare',
+    category: 'Home & Kitchen',
+    price: 799,
+    originalPrice: 1299,
+    rating: 4.7,
+    reviewCount: 830,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 65,
+    image: IMG.mug,
+    images: [IMG.mug, IMG.coffee],
+    description:
+      'Hand-glazed 350ml ceramic mugs engineered to keep coffee warm longer. Microwave-safe, dishwasher-safe, and ergonomically balanced.',
+    specs: [
+      { label: 'Capacity', value: '350 ml each' },
+      { label: 'Care', value: 'Dishwasher & Microwave Safe' },
+      { label: 'Finish', value: 'Matte Speckled Glaze' },
+    ],
+    reviews: [
+      { id: 'r9', author: 'Sanya T.', rating: 5, date: '2026-11-01', title: 'My daily favorite mug', comment: 'Handle stays cool and the glaze looks lovely.', verified: true },
+    ],
+  },
+  {
+    id: 9,
+    title: 'StrideX Air Cushion Lightweight Running Shoes',
+    brand: 'StrideX',
+    category: 'Fashion',
+    price: 3499,
+    originalPrice: 5499,
+    rating: 4.5,
+    reviewCount: 3190,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 44,
+    image: IMG.sneakers,
+    images: [IMG.sneakers, IMG.backpack],
+    description:
+      'Breathable engineered mesh upper paired with responsive dual-density foam midsoles for everyday runs, gym sessions, and city walks.',
+    specs: [
+      { label: 'Upper', value: 'Breathable Mesh' },
+      { label: 'Sole', value: 'EVA + High-Grip Rubber' },
+      { label: 'Fit', value: 'True to size' },
+    ],
+    reviews: [
+      { id: 'r10', author: 'Siddharth L.', rating: 5, date: '2026-11-16', title: 'Super bouncy cushioning', comment: 'Great color pop and holds up well on 5K runs.', verified: true },
+    ],
+  },
+  {
+    id: 10,
+    title: 'UrbanPack 28L Water-Resistant Laptop Travel Backpack',
+    brand: 'UrbanPack',
+    category: 'Fashion',
+    price: 2199,
+    originalPrice: 3999,
+    rating: 4.6,
+    reviewCount: 4820,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 55,
+    image: IMG.backpack,
+    images: [IMG.backpack, IMG.laptop],
+    description:
+      'Fits up to a 16-inch laptop with padded suspension sleeve, hidden anti-theft rear pocket, luggage pass-through strap, and rain-shield fabric.',
+    specs: [
+      { label: 'Capacity', value: '28 Liters' },
+      { label: 'Laptop Fit', value: 'Up to 16"' },
+      { label: 'Material', value: 'Water-Resistant Polyester' },
+    ],
+    reviews: [
+      { id: 'r11', author: 'Shiva G.', rating: 5, date: '2026-12-03', title: 'Perfect college & work bag', comment: 'Tons of smart compartments without feeling bulky.', verified: true },
+    ],
+  },
+  {
+    id: 11,
+    title: 'SolShield Classic Polarized UV400 Wayfarer Sunglasses',
+    brand: 'SolShield',
+    category: 'Fashion',
+    price: 1299,
+    originalPrice: 2499,
+    rating: 4.2,
+    reviewCount: 745,
+    isPrime: false,
+    isDeal: false,
+    inStock: true,
+    stockCount: 38,
+    image: IMG.sunglasses,
+    images: [IMG.sunglasses],
+    description:
+      'Glare-reducing polarized lenses with durable acetate frames and spring hinges, complete with hard travel case and microfiber cloth.',
+    specs: [
+      { label: 'Protection', value: 'UV400 Polarized' },
+      { label: 'Frame', value: 'Lightweight Acetate' },
+      { label: 'Lens Width', value: '52 mm' },
+    ],
+    reviews: [
+      { id: 'r12', author: 'Aarav B.', rating: 4, date: '2026-10-08', title: 'Crisp clarity outdoors', comment: 'Eliminates windshield glare nicely while driving.', verified: true },
+    ],
+  },
+  {
+    id: 12,
+    title: 'MetroEdge All-Weather Zip Moto Biker Jacket',
+    brand: 'MetroEdge',
+    category: 'Fashion',
+    price: 4299,
+    originalPrice: 6999,
+    rating: 4.4,
+    reviewCount: 512,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 16,
+    image: IMG.jacket,
+    images: [IMG.jacket],
+    description:
+      'Structured faux-leather silhouette with quilted thermal lining, brushed metal zippers, and dual interior chest pockets for crisp evenings.',
+    specs: [
+      { label: 'Material', value: 'Matte PU Leather' },
+      { label: 'Lining', value: 'Quilted Breathable Poly' },
+      { label: 'Pockets', value: '4 Outer, 2 Inner' },
+    ],
+    reviews: [
+      { id: 'r13', author: 'Kabir M.', rating: 4, date: '2026-11-24', title: 'Sharp tailored look', comment: 'True to size and great stitching on the shoulders.', verified: true },
+    ],
+  },
+  {
+    id: 13,
+    title: 'Building Habits That Stick — Paperback Bestseller Edition',
+    brand: 'NorthStar Press',
+    category: 'Books',
+    price: 499,
+    originalPrice: 799,
+    rating: 4.9,
+    reviewCount: 12450,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 120,
+    image: IMG.book1,
+    images: [IMG.book1, IMG.book2],
+    description:
+      'A practical, evidence-backed guide to compounding tiny daily routines into lasting personal and engineering breakthroughs.',
+    specs: [
+      { label: 'Format', value: 'Paperback (320 pages)' },
+      { label: 'Language', value: 'English' },
+      { label: 'Publisher', value: 'NorthStar Press' },
+    ],
+    reviews: [
+      { id: 'r14', author: 'Adhithya R.', rating: 5, date: '2026-12-05', title: 'Must-read for consistency', comment: 'Clear frameworks you can apply the very same day.', verified: true },
+    ],
+  },
+  {
+    id: 14,
+    title: 'Clean Frontend Architecture with React & Modern CSS',
+    brand: 'DevCraft Books',
+    category: 'Books',
+    price: 899,
+    originalPrice: 1299,
+    rating: 4.7,
+    reviewCount: 1890,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 74,
+    image: IMG.book2,
+    images: [IMG.book2, IMG.book3],
+    description:
+      'Master component composition, routing contracts, state boundaries, and collaborative Git workflows across real-world web teams.',
+    specs: [
+      { label: 'Format', value: 'Paperback (412 pages)' },
+      { label: 'Edition', value: '2026 Revised Edition' },
+      { label: 'Language', value: 'English' },
+    ],
+    reviews: [
+      { id: 'r15', author: 'Tanvi S.', rating: 5, date: '2026-11-18', title: 'Super practical examples', comment: 'Helped our student squad stop stepping on each other in Git.', verified: true },
+    ],
+  },
+  {
+    id: 15,
+    title: 'PeakGrip Anti-Slip Cork & TPE Yoga Mat (6mm Extra Thick)',
+    brand: 'PeakGrip',
+    category: 'Sports & Outdoors',
+    price: 1299,
+    originalPrice: 2199,
+    rating: 4.6,
+    reviewCount: 1620,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 47,
+    image: IMG.yoga,
+    images: [IMG.yoga, IMG.bottle],
+    description:
+      'Joint-cushioning 6mm alignment mat with laser-etched posture guides, sweat-resistant texture, and complimentary carrying strap.',
+    specs: [
+      { label: 'Thickness', value: '6 mm' },
+      { label: 'Dimensions', value: '183 × 61 cm' },
+      { label: 'Includes', value: 'Carry Strap' },
+    ],
+    reviews: [
+      { id: 'r16', author: 'Ananya J.', rating: 5, date: '2026-10-30', title: 'Zero slipping!', comment: 'Holds grip even through intense morning flow sessions.', verified: true },
+    ],
+  },
+  {
+    id: 16,
+    title: 'HydroVault 1L Insulated Stainless Steel Water Bottle',
+    brand: 'HydroVault',
+    category: 'Sports & Outdoors',
+    price: 949,
+    originalPrice: 1499,
+    rating: 4.7,
+    reviewCount: 3420,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 90,
+    image: IMG.bottle,
+    images: [IMG.bottle, IMG.dumbbell],
+    description:
+      'Double-wall vacuum insulation keeps beverages ice-cold for 24 hours or piping hot for 12 hours. Leakproof cap with matte powder coat.',
+    specs: [
+      { label: 'Capacity', value: '1 Liter' },
+      { label: 'Material', value: '18/8 Food-Grade Steel' },
+      { label: 'Cold Retention', value: 'Up to 24 hours' },
+    ],
+    reviews: [
+      { id: 'r17', author: 'Ritesh P.', rating: 5, date: '2026-11-11', title: 'Truly leakproof', comment: 'Toss it straight into my gym bag with zero worries.', verified: true },
+    ],
+  },
+  {
+    id: 17,
+    title: 'LuminaGlow 15% Vitamin C Brightening Facial Serum (30ml)',
+    brand: 'LuminaGlow',
+    category: 'Beauty & Personal Care',
+    price: 699,
+    originalPrice: 1099,
+    rating: 4.5,
+    reviewCount: 5110,
+    isPrime: true,
+    isDeal: true,
+    inStock: true,
+    stockCount: 64,
+    image: IMG.serum,
+    images: [IMG.serum, IMG.skincare],
+    description:
+      'Dermatologist-tested lightweight serum combining stabilized Vitamin C, ferulic acid, and hyaluronic acid for radiant, even-toned skin.',
+    specs: [
+      { label: 'Volume', value: '30 ml' },
+      { label: 'Skin Type', value: 'All Skin Types' },
+      { label: 'Fragrance', value: 'Fragrance-Free' },
+    ],
+    reviews: [
+      { id: 'r18', author: 'Ishita V.', rating: 5, date: '2026-11-27', title: 'Absorbs instantly', comment: 'No sticky residue under sunscreen and noticeable glow.', verified: true },
+    ],
+  },
+  {
+    id: 18,
+    title: 'Atelier No. 04 Woody Citrus Eau de Parfum (100ml)',
+    brand: 'Atelier Botanica',
+    category: 'Beauty & Personal Care',
+    price: 2499,
+    originalPrice: 3699,
+    rating: 4.6,
+    reviewCount: 1340,
+    isPrime: true,
+    isDeal: false,
+    inStock: true,
+    stockCount: 22,
+    image: IMG.perfume,
+    images: [IMG.perfume, IMG.serum],
+    description:
+      'Crisp bergamot top notes layered over cedarwood, vetiver, and subtle amber musk for a balanced long-wearing unisex signature scent.',
+    specs: [
+      { label: 'Volume', value: '100 ml' },
+      { label: 'Concentration', value: 'Eau de Parfum' },
+      { label: 'Notes', value: 'Bergamot, Cedar, Vetiver' },
+    ],
+    reviews: [
+      { id: 'r19', author: 'Nikhil A.', rating: 5, date: '2026-11-09', title: 'Lasts all day', comment: 'Fresh opening that dries down super classy.', verified: true },
+    ],
+  },
+]
