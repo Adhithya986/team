@@ -17,7 +17,7 @@
   --color-amazon-prime: #00A8E1;
   --color-amazon-ink: #0F1111;
   --color-amazon-muted: #565959;
-  --font-sans: "Amazon Ember", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-sans: "Amazon Ember", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
@@ -52,6 +52,72 @@
 }
 
 .amazon-smile-mask {
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoomSoft {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFadeIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-zoom {
+  animation: heroZoomSoft 6s ease-out both;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 6s linear both;
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade,
+  .animate-hero-zoom,
+  .animate-slide-progress,
+  .animate-toast-in {
+    animation: none;
+  }
 }
